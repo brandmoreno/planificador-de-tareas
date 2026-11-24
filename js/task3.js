@@ -4,10 +4,13 @@ import { TaskManager } from "./task2.js";
 const form = document.getElementById("submit");
 const taskContainer = document.getElementById("taskContainer");
 const taskManager = new TaskManager();
+taskManager.load();
+renderTasks();
 
 function createTaskCard(task) {
     const card = document.createElement("div");
     card.className = "card mb-3";
+    card.dataset.id = task.id;
     card.style.maxWidth = "310px";
 
     const body = document.createElement("div");
@@ -39,14 +42,36 @@ function createTaskCard(task) {
 
     deleteButton.addEventListener("click", function () {
         taskManager.deleteTask(task.id);
-        card.remove();
+        renderTasks();
+        taskManager.save();
+
     });
 
-    body.append(id, title, description, assignee, date, status, deleteButton);
+    const doneButton = document.createElement("button");
+    doneButton.type = "button";
+    doneButton.className = "btn btn-success done-button";
+    doneButton.textContent = "Completada";
+
+    const buttons = document.createElement("div");
+    buttons.className = "d-flex gap-2 justify-content-center";
+    buttons.append(deleteButton, doneButton);
+
+
+
+    body.append(id, title, description, assignee, date, status, buttons);
     card.append(body);
     return card;
 }
 
+function renderTasks(){
+    taskContainer.innerHTML = "";
+    const tasks = taskManager.getAllTasks();
+
+    for (const task of tasks) {
+    taskContainer.append(createTaskCard(task));
+}
+
+}
 form.addEventListener("submit", function (event) {
     event.preventDefault();
 
@@ -63,6 +88,19 @@ form.addEventListener("submit", function (event) {
     };
 
     taskManager.addTask(task);
-    taskContainer.append(createTaskCard(task));
+    renderTasks();
+    taskManager.save();
     form.reset();
+});
+
+taskContainer.addEventListener("click", function (event) {
+    if (event.target.classList.contains("done-button")) {
+        const taskElement = event.target.closest(".card");
+        const taskId = Number(taskElement.dataset.id);
+        const task = taskManager.getTaskById(taskId);
+
+        task.estado = "HECHO";
+        renderTasks();
+        taskManager.save();
+    }
 });
