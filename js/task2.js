@@ -1,4 +1,4 @@
-export class TaskManager {
+/* export class TaskManager {
     constructor() {
         this.tasks = [];
         this.nextId = 1;
@@ -66,3 +66,4 @@ load() {
 }
 }
 
+*/

@@ -1,4 +1,4 @@
-export function validateTaskForm() {
+/* export function validateTaskForm() {
     const nombre = document.getElementById("fieldText").value.trim();
     const description = document.getElementById("fieldTextarea").value.trim();
     const asignado = document.getElementById("fieldTextAsigned").value.trim();
@@ -41,6 +41,7 @@ form.addEventListener("submit", function(event){
     console.log("Formulario válido");
 });
 
+*/
 
 
 

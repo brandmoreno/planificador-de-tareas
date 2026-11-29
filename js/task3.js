@@ -1,17 +1,33 @@
-import { validateTaskForm } from "./task1.js";
-import { TaskManager } from "./task2.js";
+/* import { validateTaskForm } from "./task1.js";
+import { getTasks, createTask, updateTask, deleteTask } from "./api.js";
 
 const form = document.getElementById("submit");
 const taskContainer = document.getElementById("taskContainer");
-const taskManager = new TaskManager();
-taskManager.load();
-renderTasks();
+const alertBox = document.getElementById("alertBox");
+
+// Tareas que llegaron del backend. Se usa para dibujar y para completar.
+let tasks = [];
+
+function showError(message) {
+    alertBox.innerHTML = "";
+
+    const alert = document.createElement("div");
+    alert.className = "alert alert-danger";
+    alert.setAttribute("role", "alert");
+    alert.textContent = message;
+
+    alertBox.append(alert);
+}
+
+function clearError() {
+    alertBox.innerHTML = "";
+}
 
 function createTaskCard(task) {
     const card = document.createElement("div");
     card.className = "card mb-3";
-    card.dataset.id = task.id;
     card.style.maxWidth = "310px";
+    card.dataset.id = task.id;
 
     const body = document.createElement("div");
     body.className = "card-body";
@@ -37,42 +53,52 @@ function createTaskCard(task) {
 
     const deleteButton = document.createElement("button");
     deleteButton.type = "button";
-    deleteButton.className = "btn btn-danger";
+    deleteButton.className = "btn btn-delete";
     deleteButton.textContent = "Eliminar";
 
-    deleteButton.addEventListener("click", function () {
-        taskManager.deleteTask(task.id);
-        renderTasks();
-        taskManager.save();
-
+    deleteButton.addEventListener("click", async function () {
+        clearError();
+        try {
+            await deleteTask(task.id);
+            await loadTasks();
+        } catch (error) {
+            showError(error.message);
+        }
     });
 
     const doneButton = document.createElement("button");
     doneButton.type = "button";
-    doneButton.className = "btn btn-success done-button";
+    doneButton.className = "btn btn-done done-button";
     doneButton.textContent = "Completada";
 
     const buttons = document.createElement("div");
     buttons.className = "d-flex gap-2 justify-content-center";
     buttons.append(deleteButton, doneButton);
 
-
-
     body.append(id, title, description, assignee, date, status, buttons);
     card.append(body);
     return card;
 }
 
-function renderTasks(){
+function renderTasks() {
     taskContainer.innerHTML = "";
-    const tasks = taskManager.getAllTasks();
 
     for (const task of tasks) {
-    taskContainer.append(createTaskCard(task));
+        taskContainer.append(createTaskCard(task));
+    }
 }
 
+// Pide las tareas al backend y las dibuja.
+async function loadTasks() {
+    try {
+        tasks = await getTasks();
+        renderTasks();
+    } catch (error) {
+        showError(error.message);
+    }
 }
-form.addEventListener("submit", function (event) {
+
+form.addEventListener("submit", async function (event) {
     event.preventDefault();
 
     if (!validateTaskForm()) {
@@ -87,20 +113,34 @@ form.addEventListener("submit", function (event) {
         estado: document.getElementById("fieldSelectEstado").value
     };
 
-    taskManager.addTask(task);
-    renderTasks();
-    taskManager.save();
-    form.reset();
+    clearError();
+    try {
+        await createTask(task);   // la pantalla solo se actualiza si el backend respondió bien
+        await loadTasks();
+        form.reset();
+    } catch (error) {
+        showError(error.message);
+    }
 });
 
-taskContainer.addEventListener("click", function (event) {
+// Un solo listener para el botón "Completada" (delegación de eventos)
+taskContainer.addEventListener("click", async function (event) {
     if (event.target.classList.contains("done-button")) {
         const taskElement = event.target.closest(".card");
         const taskId = Number(taskElement.dataset.id);
-        const task = taskManager.getTaskById(taskId);
+        const task = tasks.find(t => t.id === taskId);
 
-        task.estado = "HECHO";
-        renderTasks();
-        taskManager.save();
+        clearError();
+        try {
+            await updateTask(taskId, { ...task, estado: "HECHO" });
+            await loadTasks();
+        } catch (error) {
+            showError(error.message);
+        }
     }
 });
+
+// Al cargar la página, trae las tareas desde la base de datos
+document.addEventListener("DOMContentLoaded", loadTasks);
+
+*/

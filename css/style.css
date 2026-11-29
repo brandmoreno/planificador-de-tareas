@@ -1,0 +1,744 @@
+/* ========== Variables ========== */
+:root {
+    --green-900: #143D2B;   /* verde bosque: encabezado, botones y barra flotante */
+    --green-700: #1E4D38;
+    --mint: #A8EBC9;        /* menta: resaltados sobre el verde oscuro */
+    --green-100: #DCEFE4;
+    --bg: #E8EEE9;         /* fondo con tono salvia: hace resaltar las tarjetas blancas */
+    --surface: #FFFFFF;
+    --border: #C5D1C9;
+    --text: #0F1F17;
+    --muted: #51625A;
+    --danger: #B42318;
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(11, 42, 29, 0.10), 0 6px 16px rgba(11, 42, 29, 0.08);
+}
+
+/* ========== Base ========== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding-bottom: 96px; /* espacio para la barra flotante */
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--green-700);
+    box-shadow: 0 0 0 3px rgba(30, 77, 56, 0.15);
+}
+
+/* ========== Botones ========== */
+.btn-primary-doable {
+    background: var(--green-900);
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-weight: 600;
+}
+
+.btn-primary-doable:hover {
+    background: var(--green-700);
+}
+
+.btn-secondary-doable {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 16px;
+}
+
+.btn-secondary-doable:hover {
+    background: var(--bg);
+}
+
+.btn-danger-doable {
+    background: #FBEAEA;
+    color: #A23B3B;
+    border: 1px solid #F0CACA;
+    border-radius: 8px;
+    padding: 8px 16px;
+}
+
+.btn-danger-doable.confirm {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+}
+
+.icon-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 8px;
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.icon-btn:hover {
+    background: var(--green-100);
+}
+
+.btn-ghost {
+    margin-left: auto;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+}
+
+/* ========== Barra superior ========== */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 12px 24px;
+    background: var(--green-900);
+    color: #fff;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    font-size: 0.95rem;
+}
+
+.logo {
+    width: 44px;
+    height: 44px;
+}
+
+.search {
+    flex: 1 1 240px;
+    max-width: 420px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.search::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.search:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.btn-new {
+    background: #fff;
+    color: var(--green-900);
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-weight: 600;
+}
+
+.btn-new:hover {
+    background: var(--green-100);
+}
+
+.counters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.counter {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.10);
+    color: #fff;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.82rem;
+}
+
+.counter:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.counter.active {
+    background: var(--mint);
+    color: var(--green-900);
+    border-color: var(--mint);
+    font-weight: 600;
+}
+
+/* ========== Área principal ========== */
+.main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 32px 0;
+    font-size: 0.9rem;
+}
+
+/* ========== Colores de los estados (badges, chips) ========== */
+/* Cada estado define tres colores: fondo, borde y texto */
+.estado-todo   { --fondo: #E2D3B4; --borde: #CBB995; --texto: #4A3E25; } /* trigo / arena */
+.estado-doing  { --fondo: #8FA07E; --borde: #738461; --texto: #1E2A15; } /* verde oliva */
+.estado-review { --fondo: #CA8A7B; --borde: #AF6F60; --texto: #421D15; } /* terracota */
+.estado-done   { --fondo: #C7D4C3; --borde: #A9BCA5; --texto: #2C3A29; } /* verde menta */
+
+/* Etiqueta: la usan los badges, los chips del calendario y los títulos de las columnas */
+.etiqueta {
+    background: var(--fondo);
+    border: 1px solid var(--borde);
+    color: var(--texto);
+}
+
+.badge-estado {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.task-id,
+.task-date {
+    font-size: 0.78rem;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.overdue-text {
+    color: var(--danger);
+    font-weight: 600;
+}
+
+/* ========== Vista Calendario ========== */
+.calendar-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.calendar-header h2 {
+    margin: 0;
+    min-width: 180px;
+    text-align: center;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 1px; /* el espacio deja ver el fondo y dibuja las líneas */
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.weekday {
+    background: #D5E2D9;
+    padding: 8px;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--green-700);
+}
+
+.day {
+    background: var(--surface);
+    min-height: 112px;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.day:hover {
+    background: #F1F8F4;
+}
+
+.day.outside {
+    background: #E1E9E3;
+    color: #5A6A61;
+}
+
+.day.past {
+    cursor: default;
+}
+
+.day.today {
+    background: #E3F5EB;
+}
+
+.day-number {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.day.today .day-number {
+    background: var(--green-900);
+    color: #fff;
+}
+
+.chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    width: 100%;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: left;
+    /* Aplica automáticamente los colores del estado si el chip tiene la clase .estado-* */
+    background: var(--fondo, var(--surface));
+    border: 1px solid var(--borde, var(--border));
+    color: var(--texto, var(--text));
+    transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.chip-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.chip-id {
+    opacity: 0.7;
+    flex-shrink: 0;
+}
+
+.chip.overdue .chip-title::before {
+    content: "● ";
+    color: var(--danger);
+}
+
+.chip:hover {
+    filter: brightness(0.96);
+    transform: translateY(-1px);
+}
+/* ========== Vista Tablero ========== */
+.board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(240px, 1fr));
+    gap: 16px;
+    align-items: start;
+    overflow-x: auto;
+}
+
+.board-column {
+    background: var(--fondo, #F3F6F4);
+    border: 1px solid var(--borde, var(--border));
+    color: var(--texto, var(--text));
+    border-radius: var(--radius);
+    padding: 0 12px 12px;
+    box-shadow: 0 2px 6px rgba(11, 42, 29, 0.08), 0 6px 14px rgba(11, 42, 29, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+}
+
+.board-column:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(11, 42, 29, 0.10), 0 10px 20px rgba(11, 42, 29, 0.07);
+}
+
+/* Cabecera integrada como franja superior de la nota */
+.board-column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 -12px 10px;
+    padding: 10px 12px;
+    background: rgba(0, 0, 0, 0.06);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    color: var(--texto);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.board-column-header.etiqueta {
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+}
+
+.board-count {
+    font-weight: 600;
+    opacity: 0.85;
+}
+
+.board-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 60px; /* altura mínima original */
+    border-radius: 8px;
+}
+
+.board-list.drag-over {
+    background: rgba(255, 255, 255, 0.25);
+    outline: 2px dashed var(--texto);
+    outline-offset: 2px;
+}
+
+/* Tarjetas de tarea dentro de la columna */
+.card-task {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--text);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.06);
+    cursor: grab;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card-task:hover {
+    background: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.09);
+}
+
+.card-task-title {
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.card-task-meta {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* ========== Vista Inbox ========== */
+.inbox {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.quick-add {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.quick-add input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid #AEBDB4;
+    border-radius: 8px;
+    background: var(--surface);
+}
+
+.quick-add input:focus {
+    outline: none;
+    border-color: var(--green-700);
+    box-shadow: 0 0 0 3px rgba(30, 77, 56, 0.15);
+}
+
+.inbox-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.inbox-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    box-shadow: var(--shadow);
+}
+
+.inbox-check {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: var(--green-900);
+    cursor: pointer;
+}
+
+.inbox-title {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.inbox-title.is-done {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+/* ========== Barra de navegación flotante ========== */
+.bottom-nav {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    z-index: 30;
+    display: flex;
+    gap: 4px;
+    padding: 6px;
+    background: var(--green-900);
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(11, 42, 29, 0.35);
+}
+
+.nav-btn {
+    border: 0;
+    background: none;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #D0D8D3;
+}
+
+.nav-btn:hover {
+    color: #fff;
+}
+
+.nav-btn.active {
+    background: var(--mint);
+    color: var(--green-900);
+    font-weight: 600;
+}
+
+/* ========== Avisos (toasts) ========== */
+/* El contenedor es un popover: se muestra en la capa superior, incluso sobre la ventana modal */
+.toast-container-doable {
+    inset: auto; /* quita la posición por defecto del popover */
+    top: 84px;
+    right: 20px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+    color: var(--text);
+    flex-direction: column;
+    gap: 8px;
+    width: min(340px, calc(100vw - 40px));
+}
+
+.toast-container-doable:popover-open {
+    display: flex;
+}
+
+.toast-doable {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    box-shadow: var(--shadow);
+    font-size: 0.9rem;
+    cursor: pointer;
+    animation: toast-in 0.2s ease-out;
+}
+
+.toast-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.toast-doable.success .toast-icon { background: var(--green-700); }
+.toast-doable.error .toast-icon   { background: var(--danger); }
+.toast-doable.info .toast-icon    { background: var(--muted); }
+
+@keyframes toast-in {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ========== Ventana (crear / editar) ========== */
+.task-dialog {
+    width: min(520px, 92vw);
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    color: var(--text);
+    box-shadow: 0 20px 50px rgba(16, 24, 40, 0.25);
+}
+
+.task-dialog::backdrop {
+    background: rgba(16, 24, 40, 0.45);
+}
+
+.dialog-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px 24px;
+}
+
+.dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dialog-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.dialog-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.dialog-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.dialog-footer .spacer {
+    margin-right: auto;
+}
+
+/* ========== Detalles nuevos ========== */
+.inbox-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dialog-form .form-control,
+.dialog-form .form-select {
+    border-color: #AEBDB4;
+}
+
+/* ========== Pantallas pequeñas ========== */
+@media (max-width: 768px) {
+    .topbar {
+        padding: 10px 14px;
+        gap: 10px;
+    }
+
+    .btn-new {
+        margin-left: auto;
+    }
+
+    .search {
+        order: 3;
+        flex-basis: 100%;
+        max-width: none;
+    }
+
+    .counters {
+        order: 4;
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .main {
+        padding: 14px;
+    }
+
+    .day {
+        min-height: 72px;
+        padding: 4px;
+    }
+
+    .chip-id {
+        display: none;
+    }
+
+    .dialog-row {
+        grid-template-columns: 1fr;
+    }
+
+    /* Inbox: el título ocupa toda la primera línea y los datos pasan a la segunda */
+    .inbox-row {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    .inbox-title {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .inbox-meta {
+        flex-basis: 100%;
+        padding-left: 30px;
+    }
+}
+
+.board-column:has(.estado-todo)   { --fondo: #E2D3B4; --borde: #CBB995; --texto: #4A3E25; }
+.board-column:has(.estado-doing)  { --fondo: #8FA07E; --borde: #738461; --texto: #1E2A15; }
+.board-column:has(.estado-review) { --fondo: #CA8A7B; --borde: #AF6F60; --texto: #421D15; }
+.board-column:has(.estado-done)   { --fondo: #C7D4C3; --borde: #A9BCA5; --texto: #2C3A29; }
