@@ -1,5 +1,5 @@
 
-const API_URL = "https://planificador-de-tareas-backend-0ofw.onrender.com";
+const API_URL = "https://planificador-de-tareas-backend-0ofw.onrender.com/api/tasks";
 const JSON_HEADERS = { "Content-Type": "application/json" };
 
 
